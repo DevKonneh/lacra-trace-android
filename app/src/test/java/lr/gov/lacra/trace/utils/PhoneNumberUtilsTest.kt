@@ -38,16 +38,42 @@ import org.robolectric.annotation.Config
 class PhoneNumberUtilsTest {
 
     @Test
-    fun `getDefaultPhoneRegion returns CM region or first available`() {
+    fun `getDefaultPhoneRegion returns Liberia`() {
         // When
         val result = PhoneNumberUtils.getDefaultPhoneRegion()
 
         // Then
+        assertEquals("LR", result.code)
+        assertEquals(231, result.phoneCode)
         assertNotNull(result)
         assertTrue(result.code.isNotEmpty())
         assertTrue(result.flag.isNotEmpty())
         assertTrue(result.countryName.isNotEmpty())
         assertTrue(result.phoneCode > 0)
+    }
+
+    @Test
+    fun `parsePhone with international Liberian number returns Liberia and national number`() {
+        val result = PhoneNumberUtils.parsePhone("+231770123456")
+
+        assertEquals("LR", result.first.code)
+        assertEquals(231, result.first.phoneCode)
+        assertEquals(770123456L, result.second)
+    }
+
+    @Test
+    fun `parsePhone with leading zero local number uses Liberia`() {
+        val result = PhoneNumberUtils.parsePhone("0770123456")
+
+        assertEquals("LR", result.first.code)
+        assertEquals(770123456L, result.second)
+    }
+
+    @Test
+    fun `parsePhone keeps other countries when an explicit calling code is given`() {
+        val result = PhoneNumberUtils.parsePhone("+237650123456")
+
+        assertEquals("CM", result.first.code)
     }
 
     @Test
@@ -76,7 +102,7 @@ class PhoneNumberUtilsTest {
 
         // Then
         assertNotNull(result)
-        // Should return default region (CM or first available)
+        // Should return default region (Liberia)
         assertTrue(result.code.isNotEmpty())
     }
 

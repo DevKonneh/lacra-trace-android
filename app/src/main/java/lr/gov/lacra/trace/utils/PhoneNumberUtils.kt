@@ -32,11 +32,13 @@ import androidx.compose.ui.text.input.TransformedText
 import androidx.compose.ui.text.input.VisualTransformation
 import com.google.i18n.phonenumbers.PhoneNumberUtil
 import com.google.i18n.phonenumbers.Phonenumber.PhoneNumber
-import lr.gov.lacra.trace.BuildConfig
 import kotlinx.coroutines.suspendCancellableCoroutine
 import java.util.Locale
 
 object PhoneNumberUtils {
+    /** LACRA Trace is a Liberian app: Liberia (+231) is always the default phone region. */
+    const val DEFAULT_REGION_CODE = "LR"
+
     val SupportedPhoneRegions = getPhoneRegions()
 
     private fun getPhoneRegions(): List<PhoneRegion> {
@@ -96,7 +98,7 @@ object PhoneNumberUtils {
     }
 
     fun getDefaultPhoneRegion(): PhoneRegion {
-        return SupportedPhoneRegions.find { it.code == BuildConfig.DEFAULT_COUNTRY_CODE } ?: SupportedPhoneRegions.first()
+        return SupportedPhoneRegions.find { it.code == DEFAULT_REGION_CODE } ?: SupportedPhoneRegions.first()
     }
 
     fun getPhoneRegion(countryCode: String): PhoneRegion {
